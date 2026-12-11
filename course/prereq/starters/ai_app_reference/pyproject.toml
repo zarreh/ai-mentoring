@@ -1,0 +1,41 @@
+# pyproject.toml: the one file that describes this project.
+# Tools read it: uv (dependencies, build), ruff (lint, format), pytest (tests).
+
+[project]
+name = "incident-extractor"             # the distribution name (dashes); the import name is incident_extractor
+version = "0.1.0"
+description = "Turn messy shift notes into validated incident reports with an LLM."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [                        # what the app needs to RUN. Ranges here; exact versions live in uv.lock
+    "langchain[openai]>=1.5,<2",
+    "pydantic>=2.13,<3",
+    "pydantic-settings>=2.16,<3",
+    "fastapi[standard]>=0.167",
+    "streamlit>=1.68,<2",
+]
+
+[project.scripts]                       # commands installed with the project
+incident-extract = "incident_extractor.cli:main"
+
+[dependency-groups]                     # what developers need, never installed in production
+dev = [
+    "pytest>=9.2",
+    "ruff>=0.17",
+    "pre-commit>=4.7",
+]
+
+[build-system]                          # how to turn src/incident_extractor into an installable package
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]     # errors, pyflakes, import order, bugbear, modern syntax
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

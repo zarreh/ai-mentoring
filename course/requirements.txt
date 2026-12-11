@@ -1,0 +1,15 @@
+# Pinned versions tested Dec 2026. Python 3.11+.
+langchain[openai]==1.5.3
+langchain-core==1.9.2
+langchain-openai==1.8.8
+langchain-ollama==1.2.0
+pydantic==2.13.5
+python-dotenv==1.2.3
+tiktoken==0.14.0
+pandas==3.1.2
+matplotlib==3.11.2
+pytest==9.1.1
+# Session C3: front end and API
+streamlit==1.68.0
+fastapi[standard]==0.167.0
+ipykernel

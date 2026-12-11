@@ -1,0 +1,23 @@
+# Your site's content. Edit this file, not the HTML. `make build` validates it before rendering.
+profile:
+  name: Your Name
+  headline: AI Engineer · Industrial Engineering
+  about: >
+    I build LLM applications that turn messy operations data into decisions.
+    Currently working through a hands-on AI engineering mentorship.
+  github: your-username
+  linkedin: https://www.linkedin.com/in/your-profile
+
+projects:
+  - title: Portfolio site
+    year: 2026
+    summary: This site. Generated from YAML by a tested Python script and deployed by CI.
+    tags: [Python, Jinja2, GitHub Actions]
+    repo: https://github.com/your-username/your-username.github.io
+
+  - title: Incident extractor (Project 2)
+    year: 2026
+    summary: Paste a messy shift note, get a validated incident report. Streamlit UI, deployed publicly.
+    tags: [LLM, Pydantic, Streamlit]
+    url: https://your-app.streamlit.app
+    repo: https://github.com/your-username/incident-extractor

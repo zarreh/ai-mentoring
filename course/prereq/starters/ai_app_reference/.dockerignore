@@ -1,0 +1,9 @@
+# Keep the image small and secret-free: nothing listed here is sent to docker build.
+.env
+.venv/
+.git/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+tests/
+dist/

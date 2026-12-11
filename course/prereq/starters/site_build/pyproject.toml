@@ -1,0 +1,32 @@
+# The portfolio site is a small *application*, not a library: a flat layout and no [build-system].
+# Compare with ai_app_reference/pyproject.toml, which is an installable package with a src/ layout.
+
+[project]
+name = "portfolio-site"
+version = "0.1.0"
+description = "Builds my portfolio page from projects.yaml"
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1",
+    "pydantic>=2.13",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+[tool.uv]
+package = false                 # nothing to install: build.py is run as a script
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]              # flat layout: lets tests `import build` from the project root
+addopts = "-q"

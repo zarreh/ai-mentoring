@@ -1,0 +1,17 @@
+# Secrets and local environments
+.env
+.venv/
+
+# Python and notebook noise
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Generated outputs
+out/
+call_log.csv
+model_comparison.csv
+chart_sim.png
+.streamlit/secrets.toml
+.DS_Store
