@@ -1,6 +1,6 @@
 # T6 · AI-Assisted Coding
 
-**Async, about 60 minutes** · Checked at the start of **C5** · **Milestone: one AI-built feature merged through review, spec in the PR**
+**Async, about 60 minutes** · Workflow practised live at **Session 5**, checked at **Session 6** · **Milestone: your Fridge Chef twist merged through review, spec in the PR**
 
 ## Goal
 
@@ -37,18 +37,22 @@ Use one you have access to; the workflow is the same. Plans and limits change of
 
 ## Give it the project's rules: `AGENTS.md`
 
-Copy `starters/AGENTS.md` into your site repo and adapt it. Assistants read it at the start of every session: commands to run, what not to touch, how "done" is defined. Claude Code reads `CLAUDE.md`; put `@AGENTS.md` in it (or copy the text) so both work.
+Copy `starters/AGENTS.md` into your Fridge Chef repo and adapt it. Assistants read it at the start of every session: commands to run, what not to touch, how "done" is defined. Claude Code reads `CLAUDE.md`; put `@AGENTS.md` in it (or copy the text) so both work.
 
-## Exercise
+## Exercise: your Fridge Chef twist
 
-Pick **one** feature, write its spec as an issue, and build it with an assistant:
+Pick **one** twist from the [brief](../projects/P2_Fridge_Chef.md) (or propose your own), write its spec as an issue, and build it with an assistant. An example spec:
 
-- tag filter (spec above);
-- dark mode that follows the system setting (`prefers-color-scheme`), with readable contrast;
-- an "Experience" or "Education" section driven by new fields in `projects.yaml`, validated by Pydantic, with tests;
-- a `make check-links` target that fails if any project URL in `projects.yaml` returns an error.
+```
+Feature: "use it first".
+- In the ingredient list, each item has a checkbox "expiring soon".
+- The recipe must use every checked item, or say which one it could not use and why.
+- recipe.py receives the checked names; the prompt marks them; code verifies they appear in the recipe.
+- Add tests with a fake model: a recipe that skips a checked item is flagged.
+- Done when `make check` passes and the flag shows in the UI.
+```
 
-Open a PR. In the description (the template has a section for it): paste the spec, list what you changed in the assistant's output and why. Your reviewer checks the code **and** the spec: does the code do what was asked, and only that?
+Open a PR. In the description (add a "Spec" section to your PR template): paste the spec, list what you changed in the assistant's output and why. Your reviewer checks the code **and** the spec: does the code do what was asked, and only that?
 
 ## Security and integrity
 
@@ -59,7 +63,7 @@ Open a PR. In the description (the template has a section for it): paste the spe
 ## Done when
 
 - [ ] The feature is merged, with the spec and your changes described in the PR.
-- [ ] `AGENTS.md` is in your repo.
+- [ ] `AGENTS.md` is in your Fridge Chef repo.
 - [ ] `make check` still passes, with at least one new test.
 
 ## Be ready to answer

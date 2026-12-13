@@ -6,25 +6,25 @@ The habits every AI engineer is expected to have on day one: the terminal, Git a
 
 ## How Tier 0 runs alongside the core sessions
 
-- Each unit is a guide you do on your own time (45 to 60 minutes, mostly in the terminal).
+- Two sessions a week. The full calendar and the three projects are in [projects/](../projects/README.md).
+- Each unit is a guide you do on your own time (45 to 60 minutes, mostly in the terminal), except T3, T4 and T9, which are live.
 - Each guide starts with **Skip if**: if you can already do that, do the exercise and move on.
-- We check each unit in the first 15 minutes of the core session listed below. Two units are full live sessions.
 - Every guide ends with **Done when** (a checklist) and **Be ready to answer** (what I will ask).
 
-| Unit | Guide | Your site after this unit | Checked at |
+| Unit | Guide | What it adds | When |
 |---|---|---|---|
-| T0 | [Setup](T0_Setup.md) | — | C2 |
-| T1 | [Terminal and Linux](T1_Terminal_and_Linux.md) | — | C2 |
-| T2 | [Git basics and your site](T2_Git_Basics_and_Your_Site.md) | **live** at `<username>.github.io` | C2 |
-| T3 | [GitHub collaboration](T3_GitHub_Collaboration.md) | changes only through reviewed PRs | **live session, before C3** |
-| T4 | [Anatomy of an app repo (DevOps for app development)](T4_Anatomy_of_an_App_Repo.md) | `pyproject.toml` + `Makefile`; your P2 app restructured | **live session, between C3 and C4** |
-| T5 | [Code quality and tests](T5_Code_Quality_and_Tests.md) | generated from `projects.yaml` by tested code | C4 |
-| T6 | [AI-assisted coding](T6_AI_Assisted_Coding.md) | one AI-built feature, reviewed | C5 |
-| T7 | [CI/CD and the DevOps loop](T7_CI_CD_and_the_DevOps_Loop.md) | checked on every PR, deployed by Actions | C6 |
-| T8 | [Docker](T8_Docker.md) | site and P2 app run in containers | C7 |
-| T9 | [Cloud and a VPS](T9_Cloud_and_VPS.md) (optional) | optional custom domain | after C7 |
+| T0 | [Setup](T0_Setup.md) | tools, GitHub, SSH | checked S1 |
+| T1 | [Terminal and Linux](T1_Terminal_and_Linux.md) | the command line | checked S1 |
+| T2 | [Git basics and your site](T2_Git_Basics_and_Your_Site.md) | your site is **live** | checked S1 |
+| T3 | [GitHub collaboration](T3_GitHub_Collaboration.md) | reviewed PRs; **P1 starts** | **live, S2** |
+| T4 | [Anatomy of an app repo (DevOps)](T4_Anatomy_of_an_App_Repo.md) | the professional layout; **P2 starts** | **live, S4** |
+| T5 | [Code quality and tests](T5_Code_Quality_and_Tests.md) | tests; your site is generated from `projects.yaml` | checked S5 |
+| T6 | [AI-assisted coding](T6_AI_Assisted_Coding.md) | your Fridge Chef twist | S5, checked S6 |
+| T7 | [CI/CD and the DevOps loop](T7_CI_CD_and_the_DevOps_Loop.md) | checks on every PR, automatic deploys | checked S8 |
+| T8 | [Docker](T8_Docker.md) | Fridge Chef in a container | checked S8 |
+| T9 | [Cloud and a VPS](T9_Cloud_and_VPS.md) | your own server with HTTPS | **live, S8** |
 
-After C3 your site gets a card for Project 2; after C5, Project 3.
+Your site gets a card for each project as you finish it.
 
 ## Peer review
 
@@ -52,6 +52,7 @@ starters/
   AGENTS.md                           example instructions for AI coding assistants (T6)
   site_ci/                            GitHub Actions workflows for your site (T7)
   site_docker/                        Dockerfile for your site (T8)
+  deploy_vps/                         run your app on your own server with HTTPS (T9, Project 3)
 ```
 
 ## One-time GitHub setup (mentor)

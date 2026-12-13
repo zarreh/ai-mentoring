@@ -1,6 +1,6 @@
 # T5 · Code Quality and Tests
 
-**Async, about 60 minutes** · Checked at the start of **C4** · **Milestone: your site is generated from `projects.yaml` by tested Python**
+**Async, about 60 minutes** · Checked at **Session 5** · **Milestone: your site is generated from `projects.yaml` by tested Python**
 
 ## Goal
 
@@ -94,7 +94,7 @@ Autoescape matters: without it, a project title containing `<script>` would run 
 
 - [ ] `make check` passes in your site repo: 9 tests green, lint clean.
 - [ ] The live site is generated from `projects.yaml` and served from `/docs`.
-- [ ] Your P2 repo's tests run with `make test` and need no API key.
+- [ ] Your Fridge Chef repo passes `make check` with no API key.
 
 ## Be ready to answer
 

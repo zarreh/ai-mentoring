@@ -1,6 +1,6 @@
 # T4 · Anatomy of an App Repo (DevOps for App Development)
 
-**Live session, 60 minutes, between C3 and C4** · **Milestone: your site has a `pyproject.toml` and a `Makefile`; your Project 2 app is restructured into a professional layout**
+**Live session (Session 4), 60 minutes** · **Milestone: your site has a `pyproject.toml` and a `Makefile`; your Project 2 repository exists in a professional layout**
 
 ## Goal
 
@@ -186,14 +186,15 @@ uv add --dev pytest ruff
 
 Add `[tool.uv]` `package = false` to `pyproject.toml` (the site is a script project, not a package), copy `Makefile` from `starters/site_build/`, and commit `pyproject.toml`, `uv.lock` and `Makefile` (`.venv/` must stay ignored). `make install` and `make lint` work now; `test` and `build` come alive in T5. Open a PR; your partner reviews.
 
-**B. Restructure your Project 2 app** into the reference shape, in a PR on your P2 repo:
+**B. Start Project 2 in the right shape** ([Fridge Chef brief](../projects/P2_Fridge_Chef.md), milestone 1):
 
-1. `uv init --package <your-app-name> --python 3.12` in a scratch folder and look at what it makes. Then in your P2 repo create `src/<your_package>/` and move the code in: `schema.py`, `extractor.py` (the only module that calls the model), `settings.py`, `ui.py`.
-2. `pyproject.toml` with `[project]`, `dependencies`, a `dev` group, `[build-system]`, `[tool.ruff]`, `[tool.pytest.ini_options]` (use `uv add`, do not type versions). Delete `requirements.txt`.
-3. A thin `streamlit_app.py` at the root calling `ui.main()`.
-4. `.env.example`, `Makefile` (start from the reference one), `.pre-commit-config.yaml`, then `make install`.
-5. Your old test from Homework 3 moves to `tests/` and must pass with `make check`.
-6. Redeploy on Streamlit Community Cloud (same main file path `streamlit_app.py`; it installs from `uv.lock`) and check the live app still works. If the deploy log shows `ModuleNotFoundError: No module named '<your_package>'`, the platform installed the dependencies but not your package: add `import sys; sys.path.insert(0, "src")` as the first line of `streamlit_app.py`, push, and tell your mentor.
+1. `uv init --package fridge-chef --python 3.12`, then read what it created.
+2. Add dependencies and dev tools with `uv add` (do not type versions), and `[tool.ruff]` and `[tool.pytest.ini_options]` as in the reference.
+3. Copy the reference `Makefile`, `.pre-commit-config.yaml`, `.env.example` and `.gitignore`, and adapt the names.
+4. Create the empty modules from the brief's layout under `src/fridge_chef/`, a thin `streamlit_app.py` at the root, and one first test under `tests/` (for example, that the package imports).
+5. `make install`, `make check` green, push, protect `main`, and open issues for the brief's milestones.
+
+You will fill the modules in Session 5 and after. When you deploy: if the Streamlit Cloud log shows `ModuleNotFoundError: No module named 'fridge_chef'`, the platform installed the dependencies but not your package. Add `import sys; sys.path.insert(0, "src")` as the first line of `streamlit_app.py`, push, and tell your mentor.
 
 ## Security note
 
@@ -202,7 +203,7 @@ The layout is also a security tool: secrets come only from settings, `.env` is i
 ## Done when
 
 - [ ] Your site repo has `pyproject.toml`, `uv.lock` and a `Makefile`, merged through a reviewed PR.
-- [ ] Your P2 repo uses the `src/` layout, `make check` passes, pre-commit runs on commit, and the deployed app still works.
+- [ ] Your `fridge-chef` repo uses the `src/` layout, `make check` passes and pre-commit runs on commit.
 
 ## Be ready to answer
 

@@ -15,3 +15,7 @@ model_comparison.csv
 chart_sim.png
 .streamlit/secrets.toml
 .DS_Store
+
+# Built by the course notebooks
+ops_index*.json
+.langgraph_api/

@@ -1,6 +1,6 @@
 # T0 · Setup
 
-**Async, about 45 minutes** · Checked at the start of **C2**
+**Async, about 45 minutes** · Checked at **Session 1** (C2)
 
 ## Goal
 

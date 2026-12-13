@@ -44,11 +44,6 @@ Lines marked `# <-- KEY LINE` are the ones to remember. Everything else is suppo
 """)
 
 
-INSTALL = r'''
-%pip install -q -r ../requirements.txt
-'''
-INSTALL_MD = "## Install\n\nInstalls the pinned course packages. If pip changes a package that was already imported, restart the kernel (toolbar: **Restart**) and continue."
-
 SETUP = r'''
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
@@ -57,3 +52,17 @@ model = init_chat_model("openai:gpt-5.4-mini")       # hosted  # <-- KEY LINE
 local_model = init_chat_model("ollama:llama3.2")     # local
 '''
 NEEDS = "Notebook 01 done: the course `.venv` is the kernel, `OPENAI_API_KEY` is in `.env`, and Ollama is running with `llama3.2` and `qwen3:4b` pulled."
+
+
+def cleanup(nb, names, note=""):
+    """Last cells: delete the files this notebook wrote. Off by default so Run All keeps them."""
+    nb.md(("## Clean up\n\nDeletes the files this notebook wrote; running the notebook again recreates them. " + note).strip())
+    nb.code(f"""
+import shutil
+from pathlib import Path
+
+DELETE = False     # set to True when you have finished, then run this cell
+
+for path in map(Path, {names!r} if DELETE else []):
+    shutil.rmtree(path) if path.is_dir() else path.unlink(missing_ok=True)
+""")

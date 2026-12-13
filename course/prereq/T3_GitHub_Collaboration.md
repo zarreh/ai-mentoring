@@ -1,6 +1,6 @@
 # T3 · GitHub Collaboration
 
-**Live session, 60 minutes, all three of you, before C3** · **Milestone: your site changes only through reviewed pull requests**
+**Live session (Session 2), 60 minutes, all three of you** · **Milestone: your site changes only through reviewed pull requests**
 
 ## Goal
 
@@ -91,6 +91,8 @@ On **your** `<username>.github.io`: **Settings > Rules > Rulesets > New ruleset 
 Test it: `git push` straight to `main` is now rejected. From here on every site change goes through a PR reviewed by your rotation partner.
 
 ## Homework
+
+This homework is the start of [Project 1](../projects/P1_Portfolio.md). Make its milestones into issues.
 
 1. Open an issue on your own site: "Add a Skills section". Fix it in a branch, open a PR, get it reviewed and merged.
 2. Review your partner's PR with at least one specific comment.

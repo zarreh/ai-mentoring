@@ -1,0 +1,17 @@
+[
+  {"question": "What air pressure does Line 3 need before starting?", "source": "line3_startup.md", "evidence": "between 5.5 and 6.5 bar", "answer": "5.5 to 6.5 bar"},
+  {"question": "How long must Line 4 warm up?", "source": "line4_startup.md", "evidence": "wait 20 minutes", "answer": "20 minutes"},
+  {"question": "What sealer jaw temperature should I use for recycled film on Line 3?", "source": "line3_startup.md", "evidence": "lower the sealer jaw temperature by 15 C", "answer": "150 C"},
+  {"question": "What does fault code E-03 mean?", "source": "conveyor_manual.md", "evidence": "| E-03 | Motor overload", "answer": "motor overload"},
+  {"question": "How often are the roller bearings greased?", "source": "conveyor_manual.md", "evidence": "every 250 operating hours", "answer": "every 250 operating hours"},
+  {"question": "A conveyor squeals when it starts. What is the likely problem?", "source": "conveyor_manual.md", "evidence": "squeal on start-up points to a slipping belt", "answer": "a slipping belt"},
+  {"question": "Who may remove another person's lock if they have gone home?", "source": "lockout_tagout.md", "evidence": "the maintenance supervisor may remove the lock", "answer": "the maintenance supervisor"},
+  {"question": "Is pressing the emergency stop enough before clearing a jam inside the guard?", "source": "lockout_tagout.md", "evidence": "Pressing an emergency stop or opening a guard door is not lockout", "answer": "no"},
+  {"question": "Line 3 has been down 50 minutes with a known cause. Who do I escalate to?", "source": "escalation_rules.md", "evidence": "still down after 45 minutes", "answer": "the maintenance supervisor"},
+  {"question": "What is the lead time for a new conveyor belt?", "source": "spare_parts.md", "evidence": "| BLT-200 | Conveyor belt, 400 mm wide | R-01 | 1 | 3 weeks |", "answer": "3 weeks"},
+  {"question": "Which day are the weekly conveyor checks done?", "source": "inspection_schedule.md", "evidence": "Weekly checks are done on Monday", "answer": "Monday"},
+  {"question": "Where do I report a forklift near miss?", "source": "safety_handbook.pdf", "evidence": "near-miss board", "answer": "the near-miss board at Dock B or to the shift supervisor"},
+  {"question": "How often should the Line 4 sealer jaws be replaced?", "source": null, "evidence": null, "answer": null},
+  {"question": "Who is the supplier of the shrink film?", "source": null, "evidence": null, "answer": null},
+  {"question": "How many vacation days does a new technician get?", "source": null, "evidence": null, "answer": null}
+]

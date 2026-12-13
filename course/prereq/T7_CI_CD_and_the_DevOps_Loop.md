@@ -1,10 +1,10 @@
 # T7 · CI/CD and the DevOps Loop
 
-**Async, about 60 minutes** · Checked at the start of **C6** · **Milestone: every PR is checked by CI, and merging deploys your site automatically**
+**Async, about 60 minutes** · Checked at **Session 8** · **Milestone: every PR is checked by CI, and merging deploys your site automatically**
 
 ## Goal
 
-Automate the loop from T4: **continuous integration** (every change is checked the same way, on a clean machine) and **continuous delivery** (every merge to `main` ships). Apply it to your site and your Project 2 app.
+Automate the loop from T4: **continuous integration** (every change is checked the same way, on a clean machine) and **continuous delivery** (every merge to `main` ships). Apply it to your site and your Fridge Chef app.
 
 ## Skip if
 
@@ -56,9 +56,9 @@ Read `pages.yml` line by line. New ideas in it:
 | `environment: github-pages` | deployments are recorded with their URL (**Deployments** on the repo page) |
 | `workflow_dispatch` | a **Run workflow** button to redeploy by hand |
 
-## 4. CI for your Project 2 app
+## 4. CI for Fridge Chef
 
-Copy the reference `.github/workflows/ci.yml` into your P2 repo (it runs `make ci`), and require the `check` status in a ruleset there too. Your tests fake the model, so **CI needs no API key**. Streamlit Community Cloud already redeploys on every push to `main` (its own CD), so a red CI run on a PR now protects your live app.
+Copy the reference `.github/workflows/ci.yml` into your Fridge Chef repo (it runs `make ci`), and require the `check` status in a ruleset there too. Your tests fake the model, so **CI needs no API key**. Streamlit Community Cloud already redeploys on every push to `main` (its own CD), so a red CI run on a PR now protects your live app.
 
 ## 5. Concepts you will meet at work
 
@@ -66,7 +66,7 @@ Copy the reference `.github/workflows/ci.yml` into your P2 repo (it runs `make c
 - **Secrets in CI.** **Settings > Secrets and variables > Actions**; used as `${{ secrets.OPENAI_API_KEY }}`; masked in logs. Not available to PRs from forks, by design. Prefer tests that do not need them.
 - **Pinning actions.** `@v7` is a tag the action's owner can move. Security-sensitive teams pin the full commit hash (`actions/checkout@<40-character sha>`) and let Dependabot propose updates.
 - **Dependabot.** **Settings > Code security**: turn on Dependabot alerts and security updates. It opens PRs when a dependency in `uv.lock` has a known vulnerability; your CI then tells you whether the upgrade is safe.
-- **Releases.** Tag a version you can point to and roll back to: `git tag v0.1.0 && git push --tags`, then **Releases > Draft a new release** with notes. Bump `version` in `pyproject.toml` to match.
+- **Releases.** Tag a version you can point to and roll back to (you tagged `v1.0.0` to submit): `git tag v1.1.0 && git push origin v1.1.0`, then **Releases > Draft a new release** with notes. Bump `version` in `pyproject.toml` to match.
 - **Rollback.** The fastest fix for a bad deploy is usually `git revert` on `main`: CI and CD ship the previous behaviour in minutes.
 
 ## Security note
@@ -77,12 +77,12 @@ A workflow runs code with a token that can act on your repo. Keep `permissions` 
 
 - [ ] Site: a PR with a deliberate break was blocked by red CI, then fixed.
 - [ ] Site: deployed by the **Deploy site** workflow; `docs/` is gone from Git.
-- [ ] P2 repo: CI runs `make ci` on every PR and is a required check.
-- [ ] One release tag (`v0.1.0`) on your P2 repo.
+- [ ] Fridge Chef: CI runs `make ci` on every PR and is a required check.
+- [ ] A `v1.1.0` release on Fridge Chef, with notes on what changed since `v1.0.0`.
 
 ## Be ready to answer
 
 1. What is the difference between CI and CD in your two repos?
 2. Why does the pages workflow need `id-token: write`, and why does the CI workflow not?
 3. Your PR is red but `make check` passes on your laptop. What do you try first? (Hint: `make ci`.)
-4. How would you add a staging environment for your P2 app?
+4. How would you add a staging environment for Fridge Chef?

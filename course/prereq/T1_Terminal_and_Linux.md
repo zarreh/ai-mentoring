@@ -1,6 +1,6 @@
 # T1 · Terminal and Linux
 
-**Async, about 60 minutes** · Checked at the start of **C2**
+**Async, about 60 minutes** · Checked at **Session 1** (C2)
 
 ## Goal
 

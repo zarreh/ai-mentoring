@@ -1,6 +1,6 @@
 # T2 · Git Basics and Your Site
 
-**Async, about 60 minutes** · Checked at the start of **C2** · **Milestone: your site is live**
+**Async, about 60 minutes** · Checked at **Session 1** (C2) · **Milestone: your site is live**
 
 ## Goal
 

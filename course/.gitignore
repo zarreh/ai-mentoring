@@ -5,3 +5,8 @@ __pycache__/
 call_log.csv
 model_comparison.csv
 .streamlit/secrets.toml
+
+# Built by the course notebooks
+ops_index*.json
+.langgraph_api/
+audio_work/

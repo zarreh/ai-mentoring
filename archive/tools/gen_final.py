@@ -1,5 +1,5 @@
 """Generate the final Session C1/C2 notebooks (01-06) for VS Code."""
-from nbkit import NB, header, INSTALL, INSTALL_MD, SETUP, NEEDS
+from nbkit import cleanup, NB, header, SETUP, NEEDS
 
 # =====================================================================
 # 01 Getting access (pre-work)
@@ -22,6 +22,7 @@ By the end you can:
 python -m venv .venv
 # macOS / Linux:          source .venv/bin/activate
 # Windows (PowerShell):   .venv\Scripts\Activate.ps1
+pip install -r requirements.txt     # once; run it again if the file changes
 code .
 ```
 
@@ -29,8 +30,6 @@ Open this notebook, click **Select Kernel** (top right), choose **Python Environ
 
 Lines marked `# <-- KEY LINE` are the ones to remember.
 ''')
-nb.md(INSTALL_MD)
-nb.code(INSTALL)
 nb.md(r'''
 ## Hosted vs local models
 
@@ -123,8 +122,6 @@ header(nb, "02 · LangChain Calls and the Message Stack", "Session C1", 25,
         "Explain tokens and the context window.",
         "Build a message list, explain why the model forgets, and swap hosted for local in one line."],
        NEEDS)
-nb.md(INSTALL_MD)
-nb.code(INSTALL)
 nb.code(SETUP)
 nb.md(r'''
 ## 1. Anatomy of one response
@@ -238,8 +235,6 @@ header(nb, "03 · The Knobs on a Call: Temperature, Max Tokens, Reasoning", "Ses
         "Limit output length and recognise a cut-off answer.",
         "Turn reasoning on and off, and see what it costs in tokens and time."],
        NEEDS)
-nb.md(INSTALL_MD)
-nb.code(INSTALL)
 nb.code(SETUP)
 nb.md(r'''
 | Knob | What it does | Hosted (`openai:`) | Local (`ollama:`) |
@@ -352,8 +347,6 @@ header(nb, "04 · Prompt Engineering: Simple Patterns", "Session C1 (finishes in
         "Keep instructions separate from untrusted data.",
         "Test a prompt on labelled examples instead of trusting one try."],
        NEEDS)
-nb.md(INSTALL_MD)
-nb.code(INSTALL)
 nb.code(SETUP + r'''
 
 def ask(system: str, user: str) -> str:
@@ -488,8 +481,6 @@ header(nb, "05 · Structured Output", "Session C2", 25,
         "Explain what validation catches and what it cannot.",
         "Run many inputs at once with `batch`."],
        NEEDS)
-nb.md(INSTALL_MD)
-nb.code(INSTALL)
 nb.code(SETUP)
 nb.md("## Messy synthetic notes\n\nNo real data here. Never send real patient or customer data to a hosted API without approval. Pick your industry.")
 nb.code(r'''
@@ -587,8 +578,6 @@ header(nb, "06 · Streaming, Cost, and Comparing Models", "Session C2", 35,
         "Turn token usage into dollars and keep a call log.",
         "Compare local, hosted, and reasoning setups on accuracy, latency, and cost, then start Homework 2."],
        NEEDS)
-nb.md(INSTALL_MD)
-nb.code(INSTALL)
 nb.code(SETUP)
 nb.md("## 1. Streaming\n\n`stream` yields chunks as they are generated, so users see words sooner.")
 nb.code(r'''
@@ -723,11 +712,12 @@ nb.md(r'''
 | Must feel instant | Fast hosted model, low or no reasoning |
 | Hard multi-step problem, costly errors | Hosted model, high reasoning |
 
-## Homework 2
+## Homework 2 (short: due next session, about 1.5 hours)
 
 1. **Script (not a notebook):** messy text from your industry to validated JSON. Your own Pydantic schema (5 to 7 fields, at least one `Literal` and one nullable field), a retry when validation fails (at most 3 attempts, feeding the error back to the model), and a `call_log.csv` with tokens, latency, and cost for every call.
 2. **At least one pytest test** for your schema, and a short README with an example input, output, and the cost of one call.
-3. **Comparison:** at least 5 checkable cases for your task, run on a small local model and the hosted model at low and high effort. Report accuracy, average latency, total cost, and the cost of 10,000 runs. Finish with 5 sentences on what you would ship and why, including one on privacy.
+
+You will use the comparison habit from section 3 again in Project 2, where you measure your own photo app.
 
 The next cell writes a starter script and test into this folder. Move them into your own repository.
 ''')
@@ -782,6 +772,7 @@ nb.md(r'''
 - [ ] I can explain why one call cost what it did.
 - [ ] I can defend a model choice with my comparison table.
 
-**Next:** Session C3, a Streamlit front end and a FastAPI endpoint for Project 2.
+**Next:** Notebook 07, images and OCR.
 ''')
+cleanup(nb, ['call_log.csv', 'model_comparison.csv', '__pycache__', '.pytest_cache'], '`extract_starter.py` and `test_starter.py` are kept: they are your Homework 2.')
 nb.save()

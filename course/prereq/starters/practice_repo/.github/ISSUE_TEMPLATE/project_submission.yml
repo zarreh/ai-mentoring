@@ -1,0 +1,45 @@
+name: Project submission
+description: Submit P1, P2 or P3 for review
+title: "[Submission] P? - your name"
+body:
+  - type: markdown
+    attributes:
+      value: Tag your repository v1.0.0 first. Never paste API keys, server passwords or private keys here.
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options: ["P1 Portfolio", "P2 Fridge Chef", "P3 Industry RAG app"]
+    validations:
+      required: true
+  - type: input
+    id: live
+    attributes:
+      label: Live URL
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Peer reviewer (and a link to one PR they reviewed)
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results and cost
+      description: "P1: what you checked (phone, accessibility). P2: precision, recall, cost per photo. P3: hit rate, faithfulness, monthly cost."
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: One thing that fails or could be better
+    validations:
+      required: true

@@ -1,0 +1,2 @@
+[server]
+maxUploadSize = 8          # MB; Streamlit refuses larger files before our code sees them

@@ -1,0 +1,31 @@
+[project]
+name = "fridge-chef"
+version = "1.0.0"
+description = "A photo of a fridge goes in, a recipe you can cook comes out."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain[openai]>=1.5,<2",
+    "pillow>=12",
+    "pydantic>=2.13,<3",
+    "pydantic-settings>=2.16,<3",
+    "streamlit>=1.68,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17", "pre-commit>=4.7"]
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

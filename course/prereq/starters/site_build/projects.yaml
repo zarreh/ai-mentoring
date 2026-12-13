@@ -15,9 +15,9 @@ projects:
     tags: [Python, Jinja2, GitHub Actions]
     repo: https://github.com/your-username/your-username.github.io
 
-  - title: Incident extractor (Project 2)
+  - title: Fridge Chef (Project 2)
     year: 2026
-    summary: Paste a messy shift note, get a validated incident report. Streamlit UI, deployed publicly.
-    tags: [LLM, Pydantic, Streamlit]
+    summary: A photo of your fridge becomes an ingredient list you can correct, then a recipe that respects your allergies.
+    tags: [Multimodal LLM, Pydantic, Streamlit]
     url: https://your-app.streamlit.app
-    repo: https://github.com/your-username/incident-extractor
+    repo: https://github.com/your-username/fridge-chef

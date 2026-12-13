@@ -1,0 +1,48 @@
+# Production: only Caddy is reachable from the internet. Run through deploy.sh, not by hand.
+# Change the two `command:` lines (and the health checks) to match your own app.
+
+x-common: &common
+  restart: unless-stopped                 # comes back after a crash or a reboot
+  logging:                                # cap the logs, or they fill the disk
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  api:
+    <<: *common
+    image: app:${VERSION:-latest}
+    env_file: .env                        # the app's secrets
+    command: ["fastapi", "run", "src/incident_extractor/api.py", "--port", "8000", "--root-path", "/api"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      retries: 5
+
+  ui:
+    <<: *common
+    image: app:${VERSION:-latest}
+    env_file: .env
+    command: ["streamlit", "run", "streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
+      interval: 10s
+      retries: 5
+
+  caddy:                                  # the front door: HTTPS certificates are automatic
+    <<: *common
+    image: caddy:2.11-alpine
+    env_file: caddy.env                   # domain and API password; no app secrets in this container
+    ports:                                # the ONLY published ports in this file
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data                  # certificates: keep them across deploys
+      - caddy_config:/config
+    depends_on:
+      api: { condition: service_healthy }
+      ui: { condition: service_healthy }
+
+volumes:
+  caddy_data:
+  caddy_config:

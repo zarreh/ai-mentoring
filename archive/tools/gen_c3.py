@@ -1,9 +1,9 @@
-"""Generate the Session C3 notebooks (07-09): Streamlit chat app, FastAPI endpoint, deploy to Streamlit Community Cloud."""
-from nbkit import NB, header, INSTALL, INSTALL_MD, SETUP, NEEDS
+"""Generate the Session C3 notebooks (08-10): Streamlit chat app, FastAPI endpoint, deploy to Streamlit Community Cloud."""
+from nbkit import cleanup, NB, header, SETUP, NEEDS
 
 NEEDS_C3 = NEEDS + " Run the notebooks from the `session_c3` folder; the app files they write land there."
 
-# The incident schema from notebook 05, reused by the API (08) and the deployed app (09).
+# The incident schema from notebook 05, reused by the API (09) and the deployed app (10).
 SCHEMA = r'''
 class IncidentReport(BaseModel):
     """A structured incident report extracted from a free-text shift note."""
@@ -23,16 +23,14 @@ NOTE = ("tues 2nd shift - line 3 packaging machine jammed around 9:40pm, smelled
         "no injuries. belt looks worn, maybe a bearing too?? need maintenance before 6am run.")
 
 # =====================================================================
-# 07 Streamlit chat app
+# 08 Streamlit chat app
 # =====================================================================
-nb = NB("session_c3", "07_Streamlit_Chat_App.ipynb")
-header(nb, "07 · A Chat App with Streamlit", "Session C3", 25,
+nb = NB("session_c3", "08_Streamlit_Chat_App.ipynb")
+header(nb, "08 · A Chat App with Streamlit", "Session C3", 25,
        ["Explain how Streamlit reruns a script and keeps state between reruns.",
         "Build a chat app that streams replies and remembers the conversation.",
         "Show tokens and cost per reply, and switch between hosted and local models in the UI."],
        NEEDS_C3)
-nb.md(INSTALL_MD)
-nb.code(INSTALL)
 nb.md(r'''
 ## How Streamlit works
 
@@ -179,21 +177,20 @@ Without it, `init_chat_model` would run on every rerun, which means every messag
 - [ ] I can explain what happens on a rerun and why the chat history survives.
 - [ ] I can explain why `tokens in` grows during a chat.
 
-**Next:** Notebook 08, the same model behind an API.
+**Next:** Notebook 09, the same model behind an API.
 ''')
+cleanup(nb, ['app.py'], 'Stop the app in the terminal first.')
 nb.save()
 
 # =====================================================================
-# 08 FastAPI endpoint
+# 09 FastAPI endpoint
 # =====================================================================
-nb = NB("session_c3", "08_FastAPI_Endpoint.ipynb")
-header(nb, "08 · An API with FastAPI", "Session C3", 25,
+nb = NB("session_c3", "09_FastAPI_Endpoint.ipynb")
+header(nb, "09 · An API with FastAPI", "Session C3", 25,
        ["Explain when a program needs an API instead of a UI.",
         "Wrap the notebook 05 extractor in a FastAPI endpoint with validated input and output.",
         "Test the API without a server, then run it and use the `/docs` page."],
        NEEDS_C3)
-nb.md(INSTALL_MD)
-nb.code(INSTALL)
 nb.md(r'''
 ## Why an API?
 
@@ -341,7 +338,7 @@ From another terminal, any program can call it:
 curl -X POST http://127.0.0.1:8000/extract -H "Content-Type: application/json" -d '{"note": "Line 2 conveyor stopped twice tonight, sensor fault suspected, no injuries."}'
 ```
 
-A Streamlit front end could call this API with `httpx.post("http://127.0.0.1:8000/extract", json={"note": note})` instead of calling the model itself. That split (UI, API, model) is how larger products are built. For Project 2 the Streamlit app calls the model directly, which is simpler to deploy.
+A Streamlit front end could call this API with `httpx.post("http://127.0.0.1:8000/extract", json={"note": note})` instead of calling the model itself. That split (UI, API, model) is how larger products are built. In Project 2 your Streamlit app calls the model directly, which is simpler to deploy.
 
 ## Your turn
 
@@ -354,22 +351,21 @@ A Streamlit front end could call this API with `httpx.post("http://127.0.0.1:800
 - [ ] I can explain what `422` means and why it costs nothing.
 - [ ] I can test an endpoint without starting a server.
 
-**Next:** Notebook 09, deploy an app at a public URL.
+**Next:** Notebook 10, deploy an app at a public URL.
 ''')
+cleanup(nb, ['api.py', 'test_api.py', '__pycache__', '.pytest_cache'], 'Stop the server in the terminal first.')
 nb.save()
 
 # =====================================================================
-# 09 Deploy to Streamlit Community Cloud
+# 10 Deploy to Streamlit Community Cloud
 # =====================================================================
-nb = NB("session_c3", "09_Deploy_to_Streamlit_Cloud.ipynb")
-header(nb, "09 · Deploy to Streamlit Community Cloud", "Session C3", 30,
+nb = NB("session_c3", "10_Deploy_to_Streamlit_Cloud.ipynb")
+header(nb, "10 · Deploy to Streamlit Community Cloud", "Session C3", 30,
        ["Turn a local app into a deployable folder with its own requirements and secrets.",
         "Protect a public app and its API key from strangers.",
         "Test the app without a browser, then deploy it at a public URL."],
        NEEDS_C3 + " For the deploy step: a **GitHub** account, **Git** installed, and a Streamlit Community Cloud account at "
        "[share.streamlit.io](https://share.streamlit.io) (sign in with GitHub).")
-nb.md(INSTALL_MD)
-nb.code(INSTALL)
 nb.md(r'''
 ## What changes when the app leaves your laptop
 
@@ -380,12 +376,12 @@ nb.md(r'''
 | Models | hosted and Ollama | **hosted only** (there is no Ollama server in the cloud) |
 | Who can use it | you | **anyone with the URL**, spending your credits |
 
-The last row is the one that bites. This notebook builds a small Project 2 style app, an incident extractor, with three protections: a password, a per-session call limit, and a cap on input length. The real backstop is the **monthly usage limit** on your OpenAI account (notebook 01).
+The last row is the one that bites. This notebook is a **rehearsal for Project 2**: it deploys a small, ready-made incident extractor with three protections: a password, a per-session call limit, and a cap on input length. The real backstop is the **monthly usage limit** on your OpenAI account (notebook 01).
 
 ## 1. A deployable folder
 
 ```
-p2_app/
+deploy_demo/
   streamlit_app.py          the app
   requirements.txt          what the cloud installs
   .gitignore                keeps secrets out of Git
@@ -395,7 +391,7 @@ p2_app/
 nb.code(r'''
 from pathlib import Path
 
-app_dir = Path("p2_app")
+app_dir = Path("deploy_demo")
 (app_dir / ".streamlit").mkdir(parents=True, exist_ok=True)
 
 (app_dir / "requirements.txt").write_text("streamlit==1.68.0\nlangchain[openai]==1.5.3\npydantic==2.13.5\n")    # <-- KEY LINE
@@ -427,9 +423,9 @@ nb.md(r'''
 Read it top to bottom the way Streamlit runs it. `st.stop()` ends the run, so **nothing below the password check runs** (and no model is built) until the password is right.
 ''')
 nb.code(r'''
-%%writefile p2_app/streamlit_app.py
-# Project 2 demo: paste a shift note, get a validated incident report.
-# Local run:  cd p2_app  then  streamlit run streamlit_app.py
+%%writefile deploy_demo/streamlit_app.py
+# Deployment rehearsal: paste a shift note, get a validated incident report.
+# Local run:  cd deploy_demo  then  streamlit run streamlit_app.py
 from typing import Literal
 
 import streamlit as st
@@ -478,7 +474,7 @@ nb.md(r'''
 nb.code(r'''
 from streamlit.testing.v1 import AppTest
 
-at = AppTest.from_file(str(Path("p2_app/streamlit_app.py").resolve()))
+at = AppTest.from_file(str(Path("deploy_demo/streamlit_app.py").resolve()))
 at.secrets["APP_PASSWORD"] = "test-pass"
 at.secrets["OPENAI_API_KEY"] = "sk-not-used"
 at.secrets["MAX_CALLS"] = 2
@@ -489,19 +485,19 @@ at.text_input[0].input("test-pass").run()          # <-- KEY LINE: type the pass
 print("unlocked, note box shown:", len(at.text_area) == 1)
 ''')
 nb.md(r'''
-Put this check in a `test_app.py` in your Project 2 repo: it is the "one test" Homework 3 asks for.
+Project 2 uses the same kind of test for its password gate.
 
 ## 5. Run it locally, then deploy
 
-**Locally** (terminal): `cd course/session_c3/p2_app`, then `streamlit run streamlit_app.py`. Log in with `change-me` and extract a note.
+**Locally** (terminal): `cd course/session_c3/deploy_demo`, then `streamlit run streamlit_app.py`. Log in with `change-me` and extract a note.
 
-**Push to GitHub.** Copy `p2_app` out of the course folder into a new folder for your Project 2 repository, then:
+**Push to GitHub.** Copy `deploy_demo` out of the course folder into a new folder for a `deploy-demo` repository, then:
 
 ```bash
 git init
 git add .
 git status          # secrets.toml must NOT be listed. If it is, stop and fix .gitignore.
-git commit -m "Project 2: incident extractor"
+git commit -m "Deployment rehearsal: incident extractor"
 ```
 
 Create an empty repository on github.com (public or private), then run the two `git remote add` / `git push` lines GitHub shows you.
@@ -526,14 +522,13 @@ Open the URL on your phone. Apps without traffic for 12 hours go to sleep and wa
 | Call limit and `max_chars` | Limit damage per visitor (a reload resets the call count, so this alone is not enough) |
 | OpenAI monthly usage limit | The real cap on what a stranger can spend |
 
-## Homework 3 (Project 2)
+## Homework 3: rehearse the deploy, then finish Project 1
 
-Turn your Homework 2 extractor into a deployed app:
+1. Deploy `deploy_demo` from your own repository to Streamlit Community Cloud, with a new password. You will repeat these steps for Project 2.
+2. Finish **Project 1**, your portfolio ([brief](../projects/P1_Portfolio.md)). You demo it next session.
+3. Read [T4](../prereq/T4_Anatomy_of_an_App_Repo.md) before the session.
 
-1. A Streamlit app in your own repository using **your** schema from Homework 2, with the password gate and call limit.
-2. Deployed on Streamlit Community Cloud at a public URL.
-3. One test (`AppTest`, like section 4) and a README with the URL, a screenshot, an example input and output, and the cost of one call.
-4. Optional: put your extractor behind a FastAPI endpoint (notebook 08) with a `422` test.
+When you have shown the rehearsal app, delete it on share.streamlit.io so it stops using your key.
 
 **Proof check:** you can explain where the key lives in each place and what stops a stranger from running up your bill.
 
@@ -544,4 +539,5 @@ Turn your Homework 2 extractor into a deployed app:
 
 **Next:** Session C4, retrieval-augmented generation (RAG).
 ''')
+cleanup(nb, ['deploy_demo'], 'Copy `deploy_demo` to your own repository **first** (Homework 3). This also removes the local file holding your key.')
 nb.save()

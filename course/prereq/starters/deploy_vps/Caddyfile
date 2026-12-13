@@ -1,0 +1,19 @@
+# https://DOMAIN        -> the Streamlit UI (it has its own password, APP_PASSWORD)
+# https://DOMAIN/api/.. -> the API, which has no login of its own, so Caddy asks for one
+{$DOMAIN} {
+	encode zstd gzip
+
+	handle_path /api/* {
+		basic_auth {
+			{$API_USER} {$API_PASSWORD_HASH}
+		}
+		request_body {
+			max_size 100KB
+		}
+		reverse_proxy api:8000
+	}
+
+	handle {
+		reverse_proxy ui:8501
+	}
+}

@@ -1,6 +1,6 @@
 # T8 · Docker
 
-**Async, about 60 minutes** · Checked at the start of **C7** · **Milestone: your site and your P2 app run in containers**
+**Async, about 60 minutes** · Checked at **Session 8** · **Milestone: Fridge Chef runs in a container**
 
 ## Goal
 
@@ -35,7 +35,7 @@ docker exec -it <container> sh                  # a shell inside it
 docker stop <container>
 ```
 
-## 2. Your site: a multi-stage build
+## 2. Multi-stage builds, with your site (optional)
 
 Copy `starters/site_docker/Dockerfile` and `.dockerignore` into your site repo and read them:
 
@@ -51,7 +51,7 @@ docker images portfolio                       # note the size
 
 Add `docker-build` and `docker-run` targets to your `Makefile` (copy the pattern from the reference repo).
 
-## 3. Your P2 app
+## 3. Fridge Chef (required)
 
 Read the reference `Dockerfile`:
 
@@ -73,7 +73,7 @@ make docker-up        # docker compose up --build
 make docker-down
 ```
 
-Do the same for your P2 repo: `Dockerfile`, `.dockerignore`, `compose.yaml`, `make docker-build` and `make docker-up`. Optional: a CI step that runs `docker build .` so a broken Dockerfile fails the PR.
+Do the same for Fridge Chef: `Dockerfile`, `.dockerignore`, `compose.yaml`, `make docker-build` and `make docker-up` (UI only, so one service). This is the practice run for deploying Project 3. Optional: a CI step that runs `docker build .` so a broken Dockerfile fails the PR.
 
 ## Security note
 
@@ -81,13 +81,13 @@ Do the same for your P2 repo: `Dockerfile`, `.dockerignore`, `compose.yaml`, `ma
 
 ## Done when
 
-- [ ] `docker run -p 8080:80 portfolio` serves your site.
-- [ ] Your P2 app runs with `make docker-up`, UI on 8501 and (if you have one) API on 8000.
-- [ ] `docker history` of your P2 image shows no secret.
+- [ ] Fridge Chef runs with `make docker-up`, UI on 8501.
+- [ ] `docker history` of its image shows no secret.
+- [ ] Optional: `docker run -p 8080:80 portfolio` serves your site.
 
 ## Be ready to answer
 
-1. Image vs container: explain it with your P2 app.
+1. Image vs container: explain it with Fridge Chef.
 2. Why copy `pyproject.toml` and `uv.lock` before the source code?
 3. Why is the site's final image so much smaller than the builder stage?
 4. How does the container get your API key, and why not with `COPY .env`?
