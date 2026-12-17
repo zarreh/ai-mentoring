@@ -118,6 +118,13 @@ class FakeHosted:
         for w in ["Hello", " there", "!"]: yield AIMessageChunk(content=w)
         yield AIMessageChunk(content="", usage_metadata=usage(25, 3))
     def with_structured_output(self, schema, include_raw=False, **kw): return FakeStructured(schema, include_raw)
+    def __or__(self, other):                      # `model | parser`: answer a JSON request with canned JSON
+        from langchain_core.runnables import RunnableLambda
+        def call(messages):
+            if "as JSON" in str(messages):
+                return AIMessage(content='```json\n{"summary": "Belt jam", "category": "equipment", "severity": 3, "location": "Line 3", "action_items": ["Inspect belt"], "needs_followup": true}\n```')
+            return self.invoke(messages)
+        return RunnableLambda(call) | other
 
 class FakeOllama(FakeHosted):
     profile = None
